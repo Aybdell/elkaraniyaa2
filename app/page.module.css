@@ -53,6 +53,30 @@
   width: 100%;
 }
 
+/* Attractive Clinic Button */
+.clinicButton {
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a) !important;
+  color: white !important;
+  padding: 8px 16px !important;
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  font-size: 0.9em !important;
+  box-shadow: 0 4px 15px rgba(57, 173, 112, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.clinicButton:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(57, 173, 112, 0.4) !important;
+  background: linear-gradient(135deg, #2d8a5a, var(--accent-color)) !important;
+}
+
+.clinicButton::after {
+  display: none !important;
+}
+
 .buttons {
   display: flex;
   align-items: center;
@@ -1819,6 +1843,266 @@
   transform: translateY(-2px);
 }
 
+/* Clinics Section */
+.section#clinics {
+  padding: 80px 5%;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.sectionSubtitle {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 1.2em;
+  margin-bottom: 50px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.clinicsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.clinicCard {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.clinicCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.clinicImage {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+}
+
+.clinicImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.clinicCard:hover .clinicImg {
+  transform: scale(1.05);
+}
+
+.clinicBadge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.clinicContent {
+  padding: 30px;
+}
+
+.clinicName {
+  color: var(--primary-color);
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.clinicDescription {
+  color: var(--text-light);
+  font-size: 1em;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.clinicServices {
+  margin-bottom: 25px;
+}
+
+.clinicServices h4 {
+  color: var(--primary-color);
+  font-size: 1.2em;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.servicesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.servicesList li {
+  color: var(--text-light);
+  font-size: 0.9em;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  position: relative;
+  padding-left: 25px;
+}
+
+.servicesList li::before {
+  content: '✓';
+  position: absolute;
+  left: 8px;
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+.clinicContact {
+  margin-bottom: 25px;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-light);
+  font-size: 0.9em;
+}
+
+.contactItem svg {
+  color: var(--accent-color);
+  width: 16px;
+}
+
+.clinicActions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.viewClinicBtn {
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.9em;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewClinicBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(57, 173, 112, 0.3);
+  background: linear-gradient(135deg, #2d8a5a, var(--accent-color));
+}
+
+.bookAppointmentBtn {
+  background: transparent;
+  color: var(--accent-color);
+  text-decoration: none;
+  padding: 12px 24px;
+  border: 2px solid var(--accent-color);
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.9em;
+  transition: all 0.3s ease;
+}
+
+.bookAppointmentBtn:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Add Clinic Card */
+.addClinicCard {
+  background: linear-gradient(135deg, rgba(57, 173, 112, 0.1), rgba(45, 138, 90, 0.1));
+  border: 2px dashed var(--accent-color);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  transition: all 0.3s ease;
+}
+
+.addClinicCard:hover {
+  background: linear-gradient(135deg, rgba(57, 173, 112, 0.2), rgba(45, 138, 90, 0.2));
+  transform: translateY(-5px);
+}
+
+.addClinicContent {
+  text-align: center;
+  padding: 40px;
+}
+
+.addClinicIcon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: white;
+  font-size: 2em;
+}
+
+.addClinicContent h3 {
+  color: var(--primary-color);
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.addClinicContent p {
+  color: var(--text-light);
+  font-size: 1em;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.addClinicBtn {
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.addClinicBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(57, 173, 112, 0.3);
+  background: linear-gradient(135deg, #2d8a5a, var(--accent-color));
+}
+
 /* Responsive Styles for Technology and Resources */
 @media (max-width: 768px) {
   .section#technology,
@@ -1879,6 +2163,51 @@
     width: 50px;
     height: 50px;
     font-size: 1.2em;
+  }
+
+  /* Clinics Responsive */
+  .clinicsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .clinicCard {
+    margin: 0 auto;
+    max-width: 500px;
+  }
+
+  .clinicImage {
+    height: 200px;
+  }
+
+  .clinicContent {
+    padding: 20px;
+  }
+
+  .clinicName {
+    font-size: 1.5em;
+  }
+
+  .servicesList {
+    grid-template-columns: 1fr;
+  }
+
+  .clinicActions {
+    flex-direction: column;
+  }
+
+  .viewClinicBtn,
+  .bookAppointmentBtn {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .addClinicCard {
+    min-height: 300px;
+  }
+
+  .addClinicContent {
+    padding: 30px;
   }
 }
 

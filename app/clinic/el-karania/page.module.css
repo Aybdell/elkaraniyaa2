@@ -1,0 +1,686 @@
+/* Clinic Page Styles */
+.clinicPage {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(57, 173, 112, 0.8), rgba(45, 138, 90, 0.9));
+  z-index: 2;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 0 5%;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin-bottom: 30px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-5px);
+}
+
+.heroText {
+  max-width: 600px;
+}
+
+.clinicTitle {
+  font-size: 3.5em;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.clinicSubtitle {
+  font-size: 1.3em;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.clinicStats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.statNumber {
+  display: block;
+  font-size: 2.5em;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.statLabel {
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Tab Navigation */
+.tabNavigation {
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  padding: 20px 30px;
+  background: none;
+  border: none;
+  font-size: 1em;
+  font-weight: 500;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  position: relative;
+}
+
+.tab:hover {
+  color: var(--accent-color);
+  background: rgba(57, 173, 112, 0.05);
+}
+
+.tab.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+  background: rgba(57, 173, 112, 0.1);
+}
+
+/* Content Sections */
+.content {
+  padding: 60px 0;
+}
+
+/* Overview Section */
+.overviewSection {
+  padding: 40px 0;
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.overviewText h2 {
+  font-size: 2.5em;
+  color: var(--primary-color);
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.overviewText p {
+  font-size: 1.1em;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, rgba(57, 173, 112, 0.1), rgba(45, 138, 90, 0.1));
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-color);
+}
+
+.highlight svg {
+  color: var(--accent-color);
+  font-size: 1.2em;
+}
+
+.highlight span {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.overviewImage {
+  position: relative;
+}
+
+.interiorImage {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Services Section */
+.servicesSection {
+  padding: 40px 0;
+}
+
+.servicesSection h2 {
+  font-size: 2.5em;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.serviceCard {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.serviceCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+}
+
+.serviceCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.serviceIcon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  color: white;
+  font-size: 2em;
+}
+
+.serviceCard h3 {
+  font-size: 1.5em;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.serviceCard p {
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.serviceFeatures {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.serviceFeatures li {
+  padding: 8px 0;
+  color: var(--text-light);
+  position: relative;
+  padding-left: 25px;
+}
+
+.serviceFeatures li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+/* Doctors Section */
+.doctorsSection {
+  padding: 40px 0;
+}
+
+.doctorsSection h2 {
+  font-size: 2.5em;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.doctorsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.doctorCard {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.doctorCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.doctorImage {
+  height: 250px;
+  overflow: hidden;
+}
+
+.doctorImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.doctorCard:hover .doctorImg {
+  transform: scale(1.05);
+}
+
+.doctorInfo {
+  padding: 25px;
+  text-align: center;
+}
+
+.doctorInfo h3 {
+  font-size: 1.3em;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.doctorSpecialty {
+  color: var(--accent-color);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.doctorExperience {
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+
+.doctorRating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #ffc107;
+  font-weight: 600;
+}
+
+/* Facilities Section */
+.facilitiesSection {
+  padding: 40px 0;
+}
+
+.facilitiesSection h2 {
+  font-size: 2.5em;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.facilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.facilityCard {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.facilityCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.facilityImage {
+  height: 200px;
+  overflow: hidden;
+}
+
+.facilityImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.facilityCard:hover .facilityImg {
+  transform: scale(1.05);
+}
+
+.facilityContent {
+  padding: 25px;
+}
+
+.facilityContent h3 {
+  font-size: 1.3em;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.facilityContent p {
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Contact Section */
+.contactSection {
+  padding: 40px 0;
+}
+
+.contactSection h2 {
+  font-size: 2.5em;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.contactCard:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.contactIcon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5em;
+  flex-shrink: 0;
+}
+
+.contactDetails h3 {
+  font-size: 1.2em;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.contactDetails p {
+  color: var(--text-light);
+  font-size: 1em;
+}
+
+.contactActions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.bookAppointmentBtn,
+.whatsappBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 35px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+  min-width: 250px;
+  justify-content: center;
+}
+
+.bookAppointmentBtn {
+  background: linear-gradient(135deg, var(--accent-color), #2d8a5a);
+  color: white;
+}
+
+.bookAppointmentBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(57, 173, 112, 0.3);
+  background: linear-gradient(135deg, #2d8a5a, var(--accent-color));
+}
+
+.whatsappBtn {
+  background: #25d366;
+  color: white;
+}
+
+.whatsappBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+  background: #128c7e;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero {
+    height: 60vh;
+    min-height: 400px;
+  }
+
+  .clinicTitle {
+    font-size: 2.5em;
+  }
+
+  .clinicSubtitle {
+    font-size: 1.1em;
+  }
+
+  .clinicStats {
+    gap: 20px;
+  }
+
+  .statNumber {
+    font-size: 2em;
+  }
+
+  .tabs {
+    justify-content: flex-start;
+  }
+
+  .tab {
+    padding: 15px 20px;
+    font-size: 0.9em;
+  }
+
+  .overviewGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .overviewText h2 {
+    font-size: 2em;
+  }
+
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctorsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .facilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contactActions {
+    order: -1;
+  }
+
+  .bookAppointmentBtn,
+  .whatsappBtn {
+    min-width: 200px;
+    padding: 15px 25px;
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 50vh;
+    min-height: 350px;
+  }
+
+  .clinicTitle {
+    font-size: 2em;
+  }
+
+  .clinicStats {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .tab {
+    padding: 12px 15px;
+    font-size: 0.8em;
+  }
+
+  .serviceCard,
+  .doctorCard,
+  .facilityCard {
+    padding: 20px;
+  }
+
+  .contactCard {
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+} 

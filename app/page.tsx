@@ -2,7 +2,7 @@
 import styles from "./page.module.css";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import { faEnvelope, faLocationDot, faPhone, faTeletype, faCalendarCheck, faClock, faUserMd, faCalendarPlus, faDownload } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope, faLocationDot, faPhone, faTeletype, faCalendarCheck, faClock, faUserMd, faCalendarPlus, faDownload, faPlus } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 import React, { useState, CSSProperties, useEffect } from 'react';
 import { createTranslation } from '@/utils/i18n';
@@ -713,6 +713,90 @@ function Home() {
               />
               <h3>Imagerie Numérique</h3>
               <p>Systèmes dimagerie haute résolution pour une visualisation détaillée de lœil.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Clinics Section */}
+      <div className={styles.section} id="clinics">
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>{t('ourClinics')}</h2>
+          <p className={styles.sectionSubtitle}>{t('clinicsSubtitle')}</p>
+          
+          <div className={styles.clinicsGrid}>
+            {/* El Karania Clinic */}
+            <div className={styles.clinicCard}>
+              <div className={styles.clinicImage}>
+                <Image
+                  src="/images/elkaraniaPng.png"
+                  alt="Clinique El Karania"
+                  width={300}
+                  height={200}
+                  className={styles.clinicImg}
+                />
+                <div className={styles.clinicBadge}>
+                  <span className={styles.badgeText}>{t('mainClinic')}</span>
+                </div>
+              </div>
+              
+              <div className={styles.clinicContent}>
+                <h3 className={styles.clinicName}>Clinique El Karania</h3>
+                <p className={styles.clinicDescription}>
+                  {t('elKaraniaDescription')}
+                </p>
+                
+                <div className={styles.clinicServices}>
+                  <h4>{t('services')}</h4>
+                  <ul className={styles.servicesList}>
+                    <li>{t('ophthalmology')}</li>
+                    <li>{t('refractiveSurgery')}</li>
+                    <li>{t('retinalSurgery')}</li>
+                    <li>{t('pediatricOphthalmology')}</li>
+                    <li>{t('glaucomaTreatment')}</li>
+                  </ul>
+                </div>
+                
+                <div className={styles.clinicContact}>
+                  <div className={styles.contactInfo}>
+                    <div className={styles.contactItem}>
+                      <FontAwesomeIcon icon={faLocationDot} />
+                      <span>Hay BENSOUNA Chlef - Algerie</span>
+                    </div>
+                    <div className={styles.contactItem}>
+                      <FontAwesomeIcon icon={faPhone} />
+                      <span>0220 64 88 88</span>
+                    </div>
+                    <div className={styles.contactItem}>
+                      <FontAwesomeIcon icon={faEnvelope} />
+                      <span>clinicElkarania@gmail.com</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className={styles.clinicActions}>
+                  <Link href="/clinic/el-karania" className={styles.viewClinicBtn}>
+                    {t('viewClinic')} <span>→</span>
+                  </Link>
+                  <Link href="/#appointment" className={styles.bookAppointmentBtn}>
+                    {t('bookAppointment')}
+                  </Link>
+                </div>
+              </div>
+            </div>
+            
+            {/* Add More Clinics Placeholder */}
+            <div className={styles.addClinicCard}>
+              <div className={styles.addClinicContent}>
+                <div className={styles.addClinicIcon}>
+                  <FontAwesomeIcon icon={faPlus} />
+                </div>
+                <h3>{t('addNewClinic')}</h3>
+                <p>{t('addClinicDescription')}</p>
+                <button className={styles.addClinicBtn}>
+                  {t('contactUs')}
+                </button>
+              </div>
             </div>
           </div>
         </div>
