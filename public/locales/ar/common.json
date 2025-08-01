@@ -47,7 +47,14 @@
     "appointmentDay": "اختر تاريخًا",
     "address": "العنوان",
     "technology": "التكنولوجيا",
+    "resources": "الموارد",
+    "resourcesAndTechnology": "الموارد والتكنولوجيا",
+    "latestArticles": "أحدث المقالات",
+    "eyeCareGuides": "دليل العناية بالعين",
+    "technologyTitle": "تكنولوجيتنا",
+    "ScanerTitle": "ماسح العين المتقدم",
     "blog": "مدونة",
-    "NotreTechnologie": "تكنولوجيتنا",
-    "ScanerTitle": "ماسح العين المتقدم"
+    "guides": "أدلة",
+    "readMore": "اقرأ المزيد",
+    "viewGuide": "عرض الدليل"
 }

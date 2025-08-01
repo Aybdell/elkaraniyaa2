@@ -211,7 +211,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ onLoginClick }) => {
           <Link href="/#about">{t('about')}</Link>
           <Link href="/#doctors">{t('doctors')}</Link>
           <Link href="/#technology">{t('technology')}</Link>
-          <Link href="/#blog">{t('blog')}</Link>
+          <Link href="/#resources">{t('resources')}</Link>
           <Link href="/#appointment">{t('appointment')}</Link>
           <Link href="/#contact">{t('contact')}</Link>
           {/* <Link href="/correct-view">{t('correctView')}</Link> */}

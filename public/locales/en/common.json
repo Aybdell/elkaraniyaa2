@@ -47,7 +47,14 @@
     "appointmentDay": "Pick a Date",
     "address": "Address",
     "technology": "Technology",
+    "resources": "Resources",
+    "resourcesAndTechnology": "Resources & Technology",
+    "latestArticles": "Latest Articles",
+    "eyeCareGuides": "Eye Care Guides",
+    "technologyTitle": "Our Technology",
+    "ScanerTitle": "Advanced Eye Scanner",
     "blog": "Blog",
-    "NotreTechnologie": "Our Technology",
-    "ScanerTitle": "Advanced Eye Scanner"
+    "guides": "Guides",
+    "readMore": "Read More",
+    "viewGuide": "View Guide"
 }

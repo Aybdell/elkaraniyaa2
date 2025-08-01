@@ -47,7 +47,14 @@
     "appointmentDay": "Choisir une date",
     "address": "Adresse",
     "technology": "Technologie",
+    "resources": "Ressources",
+    "resourcesAndTechnology": "Ressources & Technologie",
+    "latestArticles": "Derniers Articles",
+    "eyeCareGuides": "Guides de Soins Oculaires",
+    "technologyTitle": "Notre Technologie",
+    "ScanerTitle": "Scanner Oculaire Avancé",
     "blog": "Blog",
-    "NotreTechnologie": "Notre Technologie",
-    "ScanerTitle": "Scanner Oculaire Avancé"
+    "guides": "Guides",
+    "readMore": "Lire Plus",
+    "viewGuide": "Voir le Guide"
 }

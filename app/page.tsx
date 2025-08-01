@@ -1,8 +1,8 @@
 'use client';
 import styles from "./page.module.css";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFacebook, faWhatsapp, faLinkedin, faTiktok, faInstagram } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope, faLocationDot, faPhone, faTeletype, faCalendarCheck, faClock, faUserMd, faCalendarPlus } from '@fortawesome/free-solid-svg-icons';
+
+import { faEnvelope, faLocationDot, faPhone, faTeletype, faCalendarCheck, faClock, faUserMd, faCalendarPlus, faDownload } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 import React, { useState, CSSProperties, useEffect } from 'react';
 import { createTranslation } from '@/utils/i18n';
@@ -635,11 +635,7 @@ function Home() {
           <div className={styles.textContent}>
             <h2><span>{t('aboutUsTitle')}</span></h2>
             <h3>{t('aboutUsDescription')}</h3>
-            <div className={styles.socialMedia}>
-              <a href="#" className={styles.socialIcon}><FontAwesomeIcon icon={faFacebook} /></a>
-              <a href="#" className={styles.socialIcon}><FontAwesomeIcon icon={faWhatsapp} /></a>
-              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=clinicElkarania@gmail.com" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FontAwesomeIcon icon={faEnvelope} /></a>
-            </div>
+
           </div>
         </div>
       </div>
@@ -683,7 +679,7 @@ function Home() {
       {/* Technology Section */}
       <div className={styles.section} id="technology">
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>{t('NotreTechnologie')}</h2>
+          <h2 className={styles.sectionTitle}>{t('technologyTitle')}</h2>
           <div className={styles.techGrid}>
             <div className={styles.techCard}>
               <Image
@@ -722,68 +718,115 @@ function Home() {
         </div>
       </div>
 
-      {/* Blog Section */}
-      <div className={styles.section} id="blog">
+      {/* Resources Section - Modern Compact Design */}
+      <div className={styles.section} id="resources">
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Derniers Articles</h2>
-          <div className={styles.blogGrid}>
-            <div className={styles.blogCard}>
-              <div className={styles.blogImage}>
-                <Image
-                  src="/images/blog1.jpg"
-                  alt="Eye Care Tips"
-                  width={400}
-                  height={250}
-                  className={styles.blogImg}
-                />
-              </div>
-              <div className={styles.blogContent}>
-                <span className={styles.blogDate}>March 15, 2024</span>
-                <h3>Tips for Good Eye Health</h3>
-                <p>Discover the best practices to maintain healthy eyes...</p>
-                <Link href="/blog/eye-care-tips" className={styles.readMore}>
-                  Read More <span>→</span>
+          <h2 className={styles.sectionTitle}>{t('resources')}</h2>
+          
+          <div className={styles.resourcesGrid}>
+            {/* All Blogs Card */}
+            <div className={styles.blogsCard}>
+              <h3 className={styles.blogsTitle}>{t('latestArticles')}</h3>
+              <div className={styles.blogsList}>
+                <Link href="/blog/eye-care-tips" className={styles.blogItem}>
+                  <div className={styles.blogImage}>
+                    <Image
+                      src="/images/blog1.jpg"
+                      alt="Eye Care Tips"
+                      width={120}
+                      height={80}
+                      className={styles.blogImg}
+                    />
+                  </div>
+                  <div className={styles.blogText}>
+                    <h4>Tips for Good Eye Health</h4>
+                    <p>Discover the best practices to maintain healthy eyes and prevent common vision problems.</p>
+                    <span className={styles.blogDate}>March 15, 2024</span>
+                  </div>
+                </Link>
+                
+                <Link href="/blog/refractive-surgery" className={styles.blogItem}>
+                  <div className={styles.blogImage}>
+                    <Image
+                      src="/images/blog2.jpg"
+                      alt="Refractive Surgery"
+                      width={120}
+                      height={80}
+                      className={styles.blogImg}
+                    />
+                  </div>
+                  <div className={styles.blogText}>
+                    <h4>Advances in Refractive Surgery</h4>
+                    <p>New technologies revolutionizing eye surgery and vision correction procedures.</p>
+                    <span className={styles.blogDate}>March 10, 2024</span>
+                  </div>
+                </Link>
+                
+                <Link href="/blog/children-eye-health" className={styles.blogItem}>
+                  <div className={styles.blogImage}>
+                    <Image
+                      src="/images/blog3.jpg"
+                      alt="Children's Eye Health"
+                      width={120}
+                      height={80}
+                      className={styles.blogImg}
+                    />
+                  </div>
+                  <div className={styles.blogText}>
+                    <h4>Children's Eye Health</h4>
+                    <p>How to take care of your children's eyes from an early age and prevent vision problems.</p>
+                    <span className={styles.blogDate}>March 5, 2024</span>
+                  </div>
                 </Link>
               </div>
             </div>
 
-            <div className={styles.blogCard}>
-              <div className={styles.blogImage}>
-                <Image
-                  src="/images/blog2.jpg"
-                  alt="Latest Technology"
-                  width={400}
-                  height={250}
-                  className={styles.blogImg}
-                />
-              </div>
-              <div className={styles.blogContent}>
-                <span className={styles.blogDate}>March 10, 2024</span>
-                <h3>Advances in Refractive Surgery</h3>
-                <p>New technologies revolutionizing eye surgery...</p>
-                <Link href="/blog/refractive-surgery" className={styles.readMore}>
-                  Read More <span>→</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className={styles.blogCard}>
-              <div className={styles.blogImage}>
-                <Image
-                  src="/images/blog3.jpg"
-                  alt="Children's Eye Health"
-                  width={400}
-                  height={250}
-                  className={styles.blogImg}
-                />
-              </div>
-              <div className={styles.blogContent}>
-                <span className={styles.blogDate}>March 5, 2024</span>
-                <h3>Children's Eye Health</h3>
-                <p>How to take care of your children's eyes from an early age...</p>
-                <Link href="/blog/children-eye-health" className={styles.readMore}>
-                  Read More <span>→</span>
-                </Link>
+            {/* Downloadable Guides */}
+            <div className={styles.downloadableGuides}>
+              <h3 className={styles.guidesTitle}>{t('eyeCareGuides')}</h3>
+              <p className={styles.guidesSubtitle}>Download our comprehensive guides</p>
+              <div className={styles.guidesList}>
+                <a href="/guides/pre-appointment-guide.pdf" download className={styles.guideItem}>
+                  <div className={styles.guideIcon}>
+                    <FontAwesomeIcon icon={faCalendarCheck} />
+                  </div>
+                  <div className={styles.guideText}>
+                    <h4>Pre-Appointment Guide</h4>
+                    <p>Prepare for your visit</p>
+                    <span className={styles.downloadText}>Download PDF</span>
+                  </div>
+                  <div className={styles.downloadIcon}>
+                    <FontAwesomeIcon icon={faDownload} />
+                  </div>
+                </a>
+                
+                <a href="/guides/post-surgery-care-guide.pdf" download className={styles.guideItem}>
+                  <div className={styles.guideIcon}>
+                    <FontAwesomeIcon icon={faUserMd} />
+                  </div>
+                  <div className={styles.guideText}>
+                    <h4>Post-Surgery Care</h4>
+                    <p>Recovery guidelines</p>
+                    <span className={styles.downloadText}>Download PDF</span>
+                  </div>
+                  <div className={styles.downloadIcon}>
+                    <FontAwesomeIcon icon={faDownload} />
+                  </div>
+                </a>
+                
+                <a href="/guides/daily-eye-care-guide.pdf" download className={styles.guideItem}>
+                  <div className={styles.guideIcon}>
+                    <FontAwesomeIcon icon={faClock} />
+                  </div>
+                  <div className={styles.guideText}>
+                    <h4>Daily Eye Care</h4>
+                    <p>Routine practices</p>
+                    <span className={styles.downloadText}>Download PDF</span>
+                  </div>
+                  <div className={styles.downloadIcon}>
+                    <FontAwesomeIcon icon={faDownload} />
+                  </div>
+                </a>
               </div>
             </div>
           </div>
@@ -944,20 +987,7 @@ function Home() {
                 Hay BENSOUNA Chlef - Algerie a cote de lhopital soeurs BEDJ
               </a>
             </div>
-            <div className={styles.footerSocial}>
-              <a href="#" aria-label="Facebook">
-                <FontAwesomeIcon icon={faFacebook} />
-              </a>
-              <a href="#" aria-label="Instagram">
-                <FontAwesomeIcon icon={faInstagram} />
-              </a>
-              <a href="#" aria-label="LinkedIn">
-                <FontAwesomeIcon icon={faLinkedin} />
-              </a>
-              <a href="#" aria-label="TikTok">
-                <FontAwesomeIcon icon={faTiktok} />
-              </a>
-            </div>
+
           </div>
         </div>
         <div className={styles.footerBottom}>
