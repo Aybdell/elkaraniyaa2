@@ -11,6 +11,7 @@
   padding: 15px 5%;
   height: var(--header-height);
   box-shadow: var(--box-shadow);
+  transition: all 0.3s ease;
 }
 
 .logo {
@@ -36,6 +37,7 @@
   font-weight: 500;
   position: relative;
   padding: 5px 0;
+  transition: all 0.3s ease;
 }
 
 .navigation a::after {
@@ -53,24 +55,21 @@
   width: 100%;
 }
 
-/* Attractive Clinic Button */
+/* Flat Clinic Button */
 .clinicButton {
-  background: linear-gradient(135deg, var(--accent-color), #2d8a5a) !important;
+  background: var(--accent-color) !important;
   color: white !important;
   padding: 8px 16px !important;
-  border-radius: 20px !important;
-  font-weight: 600 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.5px !important;
+  border-radius: 4px !important;
+  font-weight: 500 !important;
   font-size: 0.9em !important;
-  box-shadow: 0 4px 15px rgba(57, 173, 112, 0.3) !important;
   transition: all 0.3s ease !important;
+  border: none !important;
 }
 
 .clinicButton:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(57, 173, 112, 0.4) !important;
-  background: linear-gradient(135deg, #2d8a5a, var(--accent-color)) !important;
+  background: #2d8a5a !important;
+  color: white !important;
 }
 
 .clinicButton::after {
@@ -301,33 +300,131 @@
   display: none;
   background: none;
   border: none;
-  color: var(--secondary-color);
+  color: #000000f2;
   font-size: 1.5em;
   cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuButton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Enhanced Mobile Responsive Design */
+@media (max-width: 1200px) {
+  .header {
+    padding: 15px 3%;
+  }
+  
+  .navigation {
+    gap: 20px;
+  }
+  
+  .navigation a {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header {
+    padding: 12px 4%;
+  }
+  
+  .navigation {
+    gap: 15px;
+  }
+  
+  .buttons {
+    gap: 15px;
+  }
+  
+  .login, .signup {
+    padding: 8px 20px;
+    font-size: 0.9em;
+  }
 }
 
 @media (max-width: 768px) {
   .header {
-    flex-direction: column;
-    height: auto;
-    padding: 10px;
+    flex-direction: row;
+    height: 70px;
+    padding: 10px 4%;
+    position: relative;
+  }
+
+  .menuButton {
+    display: flex;
+    position: relative;
+    right: 0;
+    top: 0;
+    order: 3;
   }
 
   .navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding: 10px 0;
+    padding: 20px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .navigation.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navigation a {
+    font-size: 1.1em;
+    padding: 15px 20px;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navigation a:last-child {
+    border-bottom: none;
   }
 
   .buttons {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
+    order: 2;
+    gap: 10px;
   }
 
   .languageContainer {
-    margin: 10px 0;
+    margin: 0;
+  }
+  
+  .languageButton {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
   .dropdownContent {
@@ -335,6 +432,8 @@
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
     text-align: center;
+    top: 100%;
+    margin-top: 5px;
   }
   
   .dropdownContent.active {
@@ -343,31 +442,68 @@
   
   .dropdownContent button {
     text-align: center;
+    padding: 15px 20px;
+    min-height: 44px;
   }
 
-  .menuButton {
-    display: block;
-    position: absolute;
-    right: 20px;
-    top: 20px;
-  }
-
-  .navigation {
-    display: none;
-  }
-
-  .navigation.active {
+  .login {
+    padding: 8px 16px;
+    font-size: 0.9em;
+    min-width: 44px;
+    min-height: 44px;
     display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
+  .header {
+    padding: 8px 3%;
+    height: 60px;
+  }
+
   .logo {
-    font-size: 1.4em;
+    font-size: 1.2em;
   }
 
   .navigation a {
     font-size: 1em;
+    padding: 12px 15px;
+  }
+
+  .buttons {
+    gap: 8px;
+  }
+
+  .languageButton {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .login {
+    padding: 6px 12px;
+    font-size: 0.8em;
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+    padding: 6px 2%;
+  }
+
+  .buttons {
+    gap: 6px;
+  }
+
+  .languageButton {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .login {
+    padding: 5px 10px;
+    font-size: 0.75em;
   }
 }
 
@@ -378,6 +514,25 @@
   background-color: var(--background);
   position: relative;
   overflow: hidden;
+}
+
+/* Enhanced responsive section padding */
+@media (max-width: 1200px) {
+  .section {
+    padding: 80px 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 4%;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 40px 3%;
+  }
 }
 
 /* New container for flex layout */
@@ -395,6 +550,22 @@
   justify-content: flex-start;
 }
 
+@media (max-width: 768px) {
+  .contentWrapper {
+    width: 95%;
+    gap: 30px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contentWrapper {
+    width: 100%;
+    gap: 20px;
+    padding: 10px;
+  }
+}
+
 /* Text content styling */
 .textContent {
   flex: 1;
@@ -409,6 +580,20 @@
   text-align: left;
 }
 
+@media (max-width: 768px) {
+  .textContent {
+    max-width: 100%;
+    padding: 20px;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .textContent {
+    padding: 15px;
+  }
+}
+
 /* Image container styling */
 .imageContainer {
   flex: 1;
@@ -416,6 +601,13 @@
   display: flex;
   justify-content: center;
   animation: fadeInRight 1s ease;
+}
+
+@media (max-width: 768px) {
+  .imageContainer {
+    min-width: auto;
+    width: 100%;
+  }
 }
 
 /* Image sizing */
@@ -444,6 +636,21 @@
   padding: calc(var(--header-height) + 40px) 0 80px;
   animation: slowZoom 30s ease-in-out infinite alternate;
   overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: calc(70px + 20px) 0 60px;
+    margin-bottom: 100px;
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: calc(60px + 15px) 0 40px;
+    margin-bottom: 80px;
+  }
 }
 
 .main::before {
@@ -476,6 +683,19 @@
   text-align: left;
 }
 
+@media (max-width: 768px) {
+  .main h2 {
+    font-size: 1.1em;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .main h2 {
+    font-size: 1em;
+  }
+}
+
 .main h2 span {
   display: block;
   color: var(--primary-color);
@@ -488,6 +708,27 @@
   margin-left: 0;
   margin-right: auto;
   text-align: left;
+}
+
+@media (max-width: 768px) {
+  .main h2 span {
+    font-size: 2.2em;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .main h2 span {
+    font-size: 1.8em;
+  }
+}
+
+@media (max-width: 360px) {
+  .main h2 span {
+    font-size: 1.6em;
+  }
 }
 
 .main h3 {
@@ -504,6 +745,23 @@
   text-align: left;
 }
 
+@media (max-width: 768px) {
+  .main h3 {
+    font-size: 1.1em;
+    max-width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .main h3 {
+    font-size: 1em;
+    margin-bottom: 30px;
+  }
+}
+
 .appointment {
   color: white;
   background-color: #39ad70;
@@ -515,6 +773,29 @@
   border-radius: var(--border-radius);
   box-shadow: 0 4px 15px rgba(57, 173, 112, 0.2);
   transition: var(--transition);
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .appointment {
+    padding: 12px 30px;
+    font-size: 1em;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .appointment {
+    padding: 10px 25px;
+    font-size: 0.9em;
+    max-width: 250px;
+  }
 }
 
 .appointment:hover {
@@ -938,26 +1219,131 @@
   box-shadow: 0 8px 32px rgba(57, 173, 112, 0.18);
 }
 
+/* Enhanced Appointment Section Responsive */
+@media (max-width: 1024px) {
+  .heroGlass {
+    padding: 3rem 2rem 2rem 2rem;
+    max-width: 95%;
+  }
+  
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  
+  .heroSubtitle {
+    font-size: 1.1rem;
+  }
+  
+  .featuresRow {
+    gap: 1.5rem;
+  }
+}
+
 @media (max-width: 900px) {
   .heroGlass {
-    padding: 2.2rem 1rem 1.5rem 1rem;
+    padding: 2.5rem 1.5rem 2rem 1.5rem;
   }
+  
+  .heroTitle {
+    font-size: 2.2rem;
+  }
+  
   .featuresRow {
-    gap: 1rem;
-    flex-wrap: nowrap;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  
+  .featureCard {
+    min-width: 280px;
+    max-width: 320px;
   }
 }
 
 @media (max-width: 700px) {
+  .heroGlass {
+    padding: 2rem 1rem 1.5rem 1rem;
+    border-radius: 24px;
+  }
+  
+  .heroTitle {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .heroSubtitle {
+    font-size: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  
   .featuresRow {
     flex-direction: column;
-    gap: 1.2rem;
-    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
   }
+  
   .featureCard {
-    min-width: 90vw;
-    max-width: 98vw;
-    padding: 1.2rem 0.7rem;
+    min-width: 100%;
+    max-width: 100%;
+    padding: 1.2rem 1rem;
+  }
+  
+  .featureIcon {
+    font-size: 1.8rem;
+  }
+  
+  .featureCard h3 {
+    font-size: 1.1rem;
+  }
+  
+  .featureCard p {
+    font-size: 0.9rem;
+  }
+  
+  .heroButton {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroGlass {
+    padding: 1.5rem 0.8rem 1.2rem 0.8rem;
+    border-radius: 20px;
+  }
+  
+  .heroTitle {
+    font-size: 1.6rem;
+  }
+  
+  .heroSubtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .featuresRow {
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .featureCard {
+    padding: 1rem 0.8rem;
+  }
+  
+  .featureIcon {
+    font-size: 1.6rem;
+  }
+  
+  .featureCard h3 {
+    font-size: 1rem;
+  }
+  
+  .featureCard p {
+    font-size: 0.85rem;
+  }
+  
+  .heroButton {
+    padding: 0.8rem 1.8rem;
+    font-size: 0.9rem;
   }
 }
 
@@ -1163,6 +1549,17 @@
   z-index: 2;
 }
 
+/* Enhanced Footer Responsive */
+@media (max-width: 1200px) {
+  .footer {
+    padding: 3.5em 4%;
+  }
+  
+  .footerContent {
+    gap: 35px;
+  }
+}
+
 @media (max-width: 1024px) {
   .footerContent {
     flex-direction: column;
@@ -1182,35 +1579,55 @@
   .footerInfo a {
     justify-content: flex-start;
   }
+  
+  .footerContact {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
   .footer {
-    padding: 3em 5%;
+    padding: 3em 4%;
   }
 
   .footerBrand {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     text-align: center;
+    gap: 15px;
   }
 
   .footerSlogan {
     font-size: 1.8em;
+    text-align: center;
   }
 
   .contactGroup {
-    padding: 15px;
+    padding: 18px;
+  }
+  
+  .footerContact {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .footerInfo a {
+    padding: 8px 12px;
+    font-size: 0.95em;
   }
 }
 
 @media (max-width: 480px) {
+  .footer {
+    padding: 2.5em 3%;
+  }
+  
   .footerSlogan {
     font-size: 1.5em;
   }
 
   .contactGroup {
-    padding: 12px;
+    padding: 15px;
   }
 
   .footerSocial a {
@@ -1220,6 +1637,31 @@
 
   .footerInfo a {
     font-size: 0.9em;
+    padding: 6px 10px;
+  }
+  
+  .footerLogo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer {
+    padding: 2em 2%;
+  }
+  
+  .footerSlogan {
+    font-size: 1.3em;
+  }
+  
+  .contactGroup {
+    padding: 12px;
+  }
+  
+  .footerInfo a {
+    font-size: 0.85em;
+    padding: 5px 8px;
   }
 }
 /* END APPOINTMENT PART */
@@ -1442,6 +1884,17 @@
   box-shadow: 0 20px 50px rgba(57, 173, 112, 0.15);
 }
 
+/* Enhanced Contact Section Responsive */
+@media (max-width: 1200px) {
+  .contactFlexContainer {
+    gap: 50px;
+  }
+  
+  .contactTitle {
+    font-size: 3.2em;
+  }
+}
+
 @media (max-width: 1024px) {
   .contactFlexContainer {
     flex-direction: column;
@@ -1455,11 +1908,15 @@
   .contactInfo {
     padding: 30px;
   }
+  
+  .mapContainer {
+    height: 400px;
+  }
 }
 
 @media (max-width: 768px) {
   .section#contact {
-    padding: 80px 5%;
+    padding: 60px 4%;
   }
 
   .contactTitle {
@@ -1473,30 +1930,75 @@
 
   .mapContainer {
     height: 350px;
+    border-radius: 20px;
   }
 
   .contactItem {
+    padding: 15px;
+  }
+  
+  .contactPhones {
+    gap: 20px;
+  }
+  
+  .contactPhones div {
     padding: 12px;
+  }
+  
+  .emailButton {
+    padding: 0.9rem 1.8rem;
+    font-size: 1em;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
+  .section#contact {
+    padding: 40px 3%;
+  }
+  
   .contactTitle {
     font-size: 2em;
   }
 
   .contactItem {
-    gap: 15px;
-    padding: 10px;
+    gap: 12px;
+    padding: 12px;
   }
 
   .contactPhones a {
-    font-size: 1em;
+    font-size: 0.95em;
   }
 
   .emailButton {
     padding: 0.8rem 1.5rem;
-    font-size: 1em;
+    font-size: 0.9em;
+  }
+  
+  .mapContainer {
+    height: 300px;
+    border-radius: 16px;
+  }
+  
+  .contactInfo {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contactTitle {
+    font-size: 1.8em;
+  }
+  
+  .contactDesc {
+    font-size: 0.9em;
+  }
+  
+  .emailButton {
+    padding: 0.7rem 1.3rem;
+    font-size: 0.85em;
   }
 }
 
@@ -2103,33 +2605,149 @@
   background: linear-gradient(135deg, #2d8a5a, var(--accent-color));
 }
 
-/* Responsive Styles for Technology and Resources */
+/* Enhanced Responsive Styles for Technology and Resources */
+@media (max-width: 1200px) {
+  .section#technology,
+  .section#resources {
+    padding: 80px 4%;
+  }
+
+  .techGrid,
+  .blogGrid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+}
+
 @media (max-width: 768px) {
   .section#technology,
   .section#resources {
-    padding: 60px 5%;
+    padding: 60px 4%;
   }
 
   .sectionTitle {
-    font-size: 2em;
+    font-size: 2.2em;
     margin-bottom: 30px;
   }
 
   .techGrid,
   .blogGrid {
     grid-template-columns: 1fr;
-    padding: 0 20px;
+    gap: 20px;
+    padding: 0;
   }
 
   .blogCard {
-    max-width: 500px;
-    margin: 0 auto;
+    max-width: 100%;
+    margin: 0;
   }
 
   /* Modern Resources Responsive */
   .resourcesGrid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 25px;
+  }
+
+  .blogsCard,
+  .downloadableGuides {
+    padding: 25px;
+  }
+
+  .blogsTitle {
+    font-size: 1.6em;
+  }
+
+  .blogItem {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .blogImage {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 15px;
+  }
+
+  .guidesList {
+    gap: 15px;
+  }
+
+  .guideItem {
+    padding: 20px;
+    min-height: 44px;
+  }
+
+  .guideIcon {
+    width: 55px;
+    height: 55px;
+    font-size: 1.3em;
+  }
+
+  /* Clinics Responsive */
+  .clinicsGrid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .clinicCard {
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .clinicImage {
+    height: 220px;
+  }
+
+  .clinicContent {
+    padding: 25px;
+  }
+
+  .clinicName {
+    font-size: 1.6em;
+  }
+
+  .servicesList {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .clinicActions {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .viewClinicBtn,
+  .bookAppointmentBtn {
+    text-align: center;
+    justify-content: center;
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .addClinicCard {
+    min-height: 320px;
+  }
+
+  .addClinicContent {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section#technology,
+  .section#resources {
+    padding: 40px 3%;
+  }
+
+  .sectionTitle {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+  }
+
+  .techGrid,
+  .blogGrid {
+    gap: 15px;
   }
 
   .blogsCard,
@@ -2138,21 +2756,15 @@
   }
 
   .blogsTitle {
-    font-size: 1.5em;
+    font-size: 1.4em;
   }
 
   .blogItem {
-    flex-direction: column;
-    text-align: center;
+    padding: 15px;
   }
 
   .blogImage {
-    width: 100%;
     height: 150px;
-  }
-
-  .guidesList {
-    gap: 10px;
   }
 
   .guideItem {
@@ -2165,49 +2777,16 @@
     font-size: 1.2em;
   }
 
-  /* Clinics Responsive */
-  .clinicsGrid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .clinicCard {
-    margin: 0 auto;
-    max-width: 500px;
-  }
-
-  .clinicImage {
-    height: 200px;
-  }
-
   .clinicContent {
     padding: 20px;
   }
 
   .clinicName {
-    font-size: 1.5em;
-  }
-
-  .servicesList {
-    grid-template-columns: 1fr;
-  }
-
-  .clinicActions {
-    flex-direction: column;
-  }
-
-  .viewClinicBtn,
-  .bookAppointmentBtn {
-    text-align: center;
-    justify-content: center;
-  }
-
-  .addClinicCard {
-    min-height: 300px;
+    font-size: 1.4em;
   }
 
   .addClinicContent {
-    padding: 30px;
+    padding: 20px;
   }
 }
 
@@ -2508,15 +3087,26 @@
   }
 }
 
-/* Responsive design for floating button */
+/* Enhanced responsive design for floating button */
+@media (max-width: 1024px) {
+  .floatingAppointmentButton {
+    bottom: 25px !important;
+    right: 25px !important;
+    padding: 18px 30px;
+    font-size: 1.05em;
+  }
+}
+
 @media (max-width: 768px) {
   .floatingAppointmentButton {
     position: fixed !important;
     bottom: 20px !important;
     right: 20px !important;
-    padding: 15px 25px;
+    padding: 16px 28px;
     font-size: 1em;
-    border-radius: 40px;
+    border-radius: 45px;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 
@@ -2525,9 +3115,9 @@
     position: fixed !important;
     bottom: 15px !important;
     right: 15px !important;
-    padding: 12px 20px;
+    padding: 14px 24px;
     font-size: 0.9em;
-    border-radius: 35px;
+    border-radius: 40px;
   }
   
   .floatingAppointmentButton .text {
@@ -2535,7 +3125,17 @@
   }
   
   .floatingAppointmentButton .icon {
-    font-size: 1.4em;
+    font-size: 1.5em;
+  }
+}
+
+@media (max-width: 360px) {
+  .floatingAppointmentButton {
+    bottom: 12px !important;
+    right: 12px !important;
+    padding: 12px 20px;
+    font-size: 0.85em;
+    border-radius: 35px;
   }
 }
 
@@ -2788,4 +3388,382 @@
 
 .topBarLogo:hover {
   transform: scale(1.1);
+}
+
+/* Enhanced About Section Mobile Responsive */
+@media (max-width: 768px) {
+  .about {
+    padding: 60px 0;
+    margin-top: -120px;
+  }
+  
+  .videoOverlay {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+  }
+  
+  .about .textContent {
+    padding: 25px 20px;
+    max-width: 100%;
+  }
+  
+  .about h2 span {
+    font-size: 2.2em;
+  }
+  
+  .about h3 {
+    font-size: 1em;
+    max-width: 100%;
+    text-align: center;
+  }
+  
+  .about .socialMedia {
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .about .socialIcon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: 50px 0;
+    margin-top: -100px;
+  }
+  
+  .about h2 span {
+    font-size: 1.8em;
+  }
+  
+  .about h3 {
+    font-size: 0.95em;
+    line-height: 1.7;
+  }
+  
+  .about .socialIcon {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .about .socialIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Enhanced Cards Section Mobile Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2em;
+    margin-bottom: 25px;
+  }
+  
+  .content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 15px;
+  }
+  
+  .card {
+    padding: 25px;
+    margin: 0 auto;
+    max-width: 400px;
+  }
+  
+  .imageDoctor img {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .info h3 {
+    font-size: 1.3em;
+  }
+  
+  .info p {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+  }
+  
+  .content {
+    gap: 20px;
+    padding: 10px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .imageDoctor img {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .info h3 {
+    font-size: 1.2em;
+  }
+  
+  .info p {
+    font-size: 0.95em;
+  }
+}
+
+/* Enhanced Modal Mobile Responsive */
+@media (max-width: 768px) {
+  .modalOverlay {
+    padding: 20px;
+    align-items: center;
+  }
+  
+  .modal {
+    width: 95%;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 16px;
+  }
+  
+  .modalTitle {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+  }
+  
+  .modalInput {
+    padding: 14px 16px;
+    font-size: 1em;
+    margin: 8px 0;
+  }
+  
+  .modalButton {
+    padding: 14px 20px;
+    font-size: 1em;
+    margin: 12px 0;
+    min-height: 44px;
+  }
+  
+  .modalSignupText {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalOverlay {
+    padding: 15px;
+  }
+  
+  .modal {
+    width: 100%;
+    max-width: 320px;
+    padding: 20px;
+  }
+  
+  .modalTitle {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+  }
+  
+  .modalInput {
+    padding: 12px 14px;
+    font-size: 0.95em;
+  }
+  
+  .modalButton {
+    padding: 12px 18px;
+    font-size: 0.95em;
+  }
+  
+  .modalSignupText {
+    font-size: 0.8em;
+  }
+}
+
+/* Enhanced Notification Mobile Responsive */
+@media (max-width: 768px) {
+  .notification {
+    top: 15px;
+    right: 15px;
+    left: 15px;
+    max-width: none;
+    padding: 12px 16px;
+  }
+  
+  .notificationContent {
+    gap: 12px;
+  }
+  
+  .notificationContent button {
+    width: 18px;
+    height: 18px;
+    font-size: 1.1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    padding: 10px 14px;
+  }
+  
+  .notificationContent {
+    gap: 10px;
+  }
+  
+  .notificationContent button {
+    width: 16px;
+    height: 16px;
+    font-size: 1em;
+  }
+}
+
+/* Enhanced Scroll Indicator Mobile Responsive */
+@media (max-width: 768px) {
+  .scrollIndicator {
+    height: 3px;
+  }
+}
+
+/* Touch-friendly improvements for all interactive elements */
+@media (max-width: 768px) {
+  /* Ensure all buttons have minimum touch target size */
+  .login, 
+  .signup, 
+  .appointment, 
+  .heroButton,
+  .viewClinicBtn,
+  .bookAppointmentBtn,
+  .addClinicBtn,
+  .emailButton,
+  .modalButton,
+  .languageButton,
+  .menuButton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Improve link touch targets */
+  .navigation a,
+  .blogItem,
+  .guideItem {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Better spacing for mobile */
+  .section {
+    scroll-margin-top: 80px;
+  }
+}
+
+/* Landscape orientation improvements */
+@media (max-width: 768px) and (orientation: landscape) {
+  .main {
+    min-height: 80vh;
+    padding: calc(60px + 10px) 0 40px;
+  }
+  
+  .about {
+    padding: 40px 0;
+  }
+  
+  .heroGlass {
+    padding: 1.5rem 1rem 1rem 1rem;
+  }
+  
+  .heroTitle {
+    font-size: 1.6rem;
+  }
+  
+  .featuresRow {
+    flex-direction: row;
+    gap: 1rem;
+  }
+  
+  .featureCard {
+    min-width: 200px;
+    max-width: 250px;
+  }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .floatingAppointmentButton,
+  .appointment,
+  .heroButton {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floatingAppointmentButton {
+    animation: none !important;
+  }
+  
+  .floatingAppointmentButton::before {
+    animation: none !important;
+  }
+  
+  .floatingAppointmentButton .icon {
+    animation: none !important;
+  }
+  
+  .appointment::before {
+    transition: none !important;
+  }
+  
+  .heroButton::before {
+    transition: none !important;
+  }
+  
+  .blogImg {
+    transition: none !important;
+  }
+  
+  .clinicImg {
+    transition: none !important;
+  }
+  
+  .techImage {
+    transition: none !important;
+  }
+}
+
+/* Dark mode support for mobile */
+@media (prefers-color-scheme: dark) {
+  .header {
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+  
+  .navigation {
+    background: rgba(255, 255, 255, 0.98);
+  }
+  
+  .modal {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+  
+  .modalInput {
+    background: #2a2a2a;
+    color: #ffffff;
+    border-color: #444;
+  }
+  
+  .modalTitle {
+    color: #ffffff;
+  }
+  
+  .modalSignupText {
+    color: #cccccc;
+  }
 }
