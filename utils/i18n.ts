@@ -17,8 +17,13 @@ i18next
       fr: { common: fr },
       ar: { common: ar }
     },
-    fallbackLng: 'en',
+    fallbackLng: 'fr',
+    lng: 'fr', // Force French as initial language
     defaultNS: 'common',
+    detection: {
+      order: ['cookie', 'localStorage', 'navigator'],
+      caches: ['cookie', 'localStorage'],
+    },
     interpolation: {
       escapeValue: false
     }
