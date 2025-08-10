@@ -10,9 +10,15 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "PFE",
-  description: "project of the last year of the university",
+  title: "elkarania",
+  description: "Elkarania - book an appointment with your doctor and manage your health online",
+  icons: {
+    icon: '/images/footerLogo.png',
+    shortcut: '/images/footerLogo.png',
+  },
 };
+
+import { AuthProvider } from './providers';
 
 export default function RootLayout({
   children,
@@ -25,7 +31,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
       </head>
       <body className={`${poppins.variable} font-sans`}>
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
