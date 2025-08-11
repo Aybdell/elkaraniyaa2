@@ -223,7 +223,7 @@ export default function BlogsPage() {
                 </p>
                 
                 <div className={styles.blogTags}>
-                  {blog.tags && blog.tags.length > 0 ? (
+                  {blog.tags && Array.isArray(blog.tags) && blog.tags.length > 0 ? (
                     blog.tags.map(tag => (
                       <span key={tag} className={styles.tag}>
                         {tag}

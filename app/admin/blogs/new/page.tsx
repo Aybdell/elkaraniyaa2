@@ -27,6 +27,8 @@ export default function NewBlogPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
@@ -44,15 +46,37 @@ export default function NewBlogPage() {
     }
   };
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
-    if (file) {
-      // For now, we'll store the file name as a string
-      // In a real implementation, you'd upload the file to a storage service
-      setFormData(prev => ({
-        ...prev,
-        image: file.name
-      }));
+  const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    setUploadError('');
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setUploadError('Only image files are allowed.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setUploadError('File too large (max 5MB).');
+      return;
+    }
+    setUploading(true);
+    const formDataObj = new FormData();
+    formDataObj.append('file', file);
+    try {
+      const res = await fetch('/api/upload-blog-image', {
+        method: 'POST',
+        body: formDataObj,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setUploadError(data.error || 'Upload failed');
+        setUploading(false);
+        return;
+      }
+      setFormData(prev => ({ ...prev, image: data.path }));
+    } catch (err) {
+      setUploadError('Upload failed');
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -166,41 +190,23 @@ export default function NewBlogPage() {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="image">Featured Image URL</label>
-            <div className={styles.imageUpload}>
-              <input
-                type="text"
-                id="image"
-                name="image"
-                value={formData.image || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, image: e.target.value }))}
-                placeholder="Enter image URL (e.g., /images/blog-image.jpg)"
-                className={styles.input}
-              />
-              <div className={styles.imageUploadContent}>
-                {formData.image ? (
-                  <div className={styles.imagePreview}>
-                    <img
-                      src={formData.image}
-                      alt="Preview"
-                      className={styles.previewImage}
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                    <p className={styles.imageName}>{formData.image}</p>
-                  </div>
-                ) : (
-                  <>
-                    <div className={styles.uploadIcon}>🖼️</div>
-                    <p className={styles.uploadText}>Enter image URL</p>
-                    <p className={styles.uploadSubtext}>
-                      Provide a valid image URL path
-                    </p>
-                  </>
-                )}
+            <label htmlFor="imageFile">Featured Image</label>
+            <input
+              type="file"
+              id="imageFile"
+              accept="image/*"
+              onChange={handleImageFileChange}
+              disabled={uploading}
+              className={styles.input}
+            />
+            {uploading && <p>Uploading...</p>}
+            {uploadError && <p className={styles.errorMessage}>{uploadError}</p>}
+            {formData.image && (
+              <div className={styles.imagePreview}>
+                <img src={formData.image} alt="Preview" className={styles.previewImage} />
+                <p className={styles.imageName}>{formData.image}</p>
               </div>
-            </div>
+            )}
           </div>
 
           <div className={styles.formGroup}>
