@@ -10,6 +10,15 @@ import AppHeader from './components/AppHeader';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
+interface BlogPost {
+  id: number;
+  title: string;
+  content: string;
+  image: string;
+  created_at: string;
+  published: boolean;
+}
+
 // Main Home Component
 function Home() {
   const { t } = createTranslation();
@@ -35,6 +44,9 @@ function Home() {
   const [loginError, setLoginError] = useState('');
   const [isAnimating, setIsAnimating] = useState(false);
   const [doctors, setDoctors] = useState<{ id: number; firstname: string; lastname: string; username: string; email: string; password: string; }[]>([]); // State to hold doctors
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [blogsLoading, setBlogsLoading] = useState(true);
+  const [blogsError, setBlogsError] = useState('');
   const router = useRouter();
 
   // Scroll progress tracking
@@ -77,6 +89,26 @@ function Home() {
 
   useEffect(() => {
     fetchDoctors(); // Fetch doctors when the component mounts
+  }, []);
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        setBlogsLoading(true);
+        setBlogsError('');
+        const response = await fetch('/api/blog?limit=3&status=published');
+        if (!response.ok) throw new Error('Failed to fetch blogs');
+        const data = await response.json();
+        setBlogs(data.blogs);
+      } catch (error) {
+        console.error('Error fetching blogs:', error);
+        setBlogsError('Failed to load blog posts');
+      } finally {
+        setBlogsLoading(false);
+      }
+    };
+
+    fetchBlogs();
   }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -648,56 +680,37 @@ function Home() {
             <div className={styles.blogsCard}>
               <h3 className={styles.blogsTitle}>{t('latestArticles')}</h3>
               <div className={styles.blogsList}>
-                <Link href="/blog/eye-care-tips" className={styles.blogItem}>
-                  <div className={styles.blogImage}>
-                    <Image
-                      src="/images/blog1.jpg"
-                      alt="Eye Care Tips"
-                      width={120}
-                      height={80}
-                      className={styles.blogImg}
-                    />
-                  </div>
-                  <div className={styles.blogText}>
-                    <h4>Tips for Good Eye Health</h4>
-                    <p>Discover the best practices to maintain healthy eyes and prevent common vision problems.</p>
-                    <span className={styles.blogDate}>March 15, 2024</span>
-                  </div>
-                </Link>
-                
-                <Link href="/blog/refractive-surgery" className={styles.blogItem}>
-                  <div className={styles.blogImage}>
-                    <Image
-                      src="/images/blog2.jpg"
-                      alt="Refractive Surgery"
-                      width={120}
-                      height={80}
-                      className={styles.blogImg}
-                    />
-                  </div>
-                  <div className={styles.blogText}>
-                    <h4>Advances in Refractive Surgery</h4>
-                    <p>New technologies revolutionizing eye surgery and vision correction procedures.</p>
-                    <span className={styles.blogDate}>March 10, 2024</span>
-                  </div>
-                </Link>
-                
-                <Link href="/blog/children-eye-health" className={styles.blogItem}>
-                  <div className={styles.blogImage}>
-                    <Image
-                      src="/images/blog3.jpg"
-                      alt="Children's Eye Health"
-                      width={120}
-                      height={80}
-                      className={styles.blogImg}
-                    />
-                  </div>
-                  <div className={styles.blogText}>
-                    <h4>Children's Eye Health</h4>
-                    <p>How to take care of your children's eyes from an early age and prevent vision problems.</p>
-                    <span className={styles.blogDate}>March 5, 2024</span>
-                  </div>
-                </Link>
+                {blogsLoading ? (
+                  <div className={styles.blogsLoading}>Loading blogs...</div>
+                ) : blogsError ? (
+                  <div className={styles.blogsError}>{blogsError}</div>
+                ) : blogs.length === 0 ? (
+                  <div className={styles.noBlogs}>No blog posts available</div>
+                ) : (
+                  blogs.map(blog => (
+                    <Link href={`/blog/${blog.id}`} key={blog.id} className={styles.blogItem}>
+                      <div className={styles.blogImage}>
+                        <Image
+                          src={blog.image || '/images/default-blog.jpg'}
+                          alt={blog.title}
+                          width={120}
+                          height={80}
+                          className={styles.blogImg}
+                        />
+                      </div>
+                      <div className={styles.blogText}>
+                        <h4>{blog.title}</h4>
+                        <p>{blog.content.length > 150 
+                          ? `${blog.content.substring(0, 150)}...` 
+                          : blog.content}
+                        </p>
+                        <span className={styles.blogDate}>
+                          {new Date(blog.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </Link>
+                  ))
+                )}
               </div>
             </div>
 

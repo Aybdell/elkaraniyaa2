@@ -48,5 +48,5 @@ CREATE TABLE resources (
 );
 
 -- Insert an admin user (password will be 'admin123')
-INSERT INTO admins (username, password, email) 
-VALUES ('admin', '$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBAQH1rXmSvZK2', 'admin@example.com');
+INSERT INTO admins (id, username, password, email, created_at, updated_at) VALUES
+(1, 'admin', '$2a$12$BwPTKfKODY/.zOwMaDnBWORPAtN6hh9cBxoYUDsd0kVLPc6lDUkii', 'admin@example.com', '2025-08-09 18:30:45', '2025-08-10 10:00:07');
