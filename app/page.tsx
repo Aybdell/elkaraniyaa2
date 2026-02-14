@@ -2,7 +2,7 @@
 import styles from "./page.module.css";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import { faEnvelope, faLocationDot, faPhone, faTeletype, faCalendarCheck, faClock, faUserMd, faCalendarPlus, faDownload, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope, faLocationDot, faPhone, faTeletype, faCalendarCheck, faClock, faUserMd, faDownload, faPlus } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 import React, { useState, CSSProperties, useEffect } from 'react';
 import { createTranslation } from '@/utils/i18n';
@@ -40,10 +40,8 @@ function Home() {
     username: '',
     password: ''
   });
-  const [error, setError] = useState<string>('');
   const [loginError, setLoginError] = useState('');
   const [isAnimating, setIsAnimating] = useState(false);
-  const [doctors, setDoctors] = useState<{ id: number; firstname: string; lastname: string; username: string; email: string; password: string; }[]>([]); // State to hold doctors
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [blogsLoading, setBlogsLoading] = useState(true);
   const [blogsError, setBlogsError] = useState('');
@@ -60,35 +58,6 @@ function Home() {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Fetch doctors from the API
-  const fetchDoctors = async () => {
-    try {
-      const accessToken = localStorage.getItem('accessToken');
-      const response = await fetch('http://localhost:5000/doctor/getAllDoctors', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken}`,
-        },
-        credentials: 'include',
-      });
-
-      if (!response.ok) {
-        throw new Error(`Failed to fetch doctors: ${response.status}`);
-      }
-
-      const responseData = await response.json();
-      setDoctors(responseData); // Set the fetched doctors
-    } catch (error) {
-      console.error('Error fetching doctors:', error);
-      setDoctors([]); // Reset doctors on error
-    }
-  };
-
-  useEffect(() => {
-    fetchDoctors(); // Fetch doctors when the component mounts
   }, []);
 
   useEffect(() => {
@@ -114,14 +83,14 @@ function Home() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.first_name || !formData.last_name || !formData.email || !formData.number || !formData.birthday || !formData.appointDay || !formData.address || !formData.selected_doctor) {
-      setError('All fields are required.');
+      console.log('All fields are required.');
       return;
     }
 
     // Validate phone number format (9 digits)
     const phoneRegex = /^\d{9}$/;
     if (!phoneRegex.test(formData.number)) {
-      setError('Phone number must be exactly 9 digits.');
+      console.log('Phone number must be exactly 9 digits.');
       return;
     }
 
@@ -133,7 +102,7 @@ function Home() {
     
     const minDate = new Date('1930-01-01');
     if (birthDate < minDate || birthDate > sixMonthsAgo) {
-      setError('Birth date must be between 1930 and 6 months ago.');
+      console.log('Birth date must be between 1930 and 6 months ago.');
       return;
     }
 
@@ -141,7 +110,7 @@ function Home() {
     const now = new Date();
     const appointmentDateTime = new Date(`${formData.appointDay}`);
     if (appointmentDateTime <= now) {
-      setError('Please select a future date and time for the appointment.');
+      console.log('Please select a future date and time for the appointment.');
       return;
     }
 
@@ -186,18 +155,8 @@ function Home() {
         address: '',
         selected_doctor: ''
       });
-      setError(''); // Clear any existing errors
     } catch (error) {
       console.error('Error creating appointment:', error);
-      setError('Failed to create appointment');
-    }
-  };
-
-  // Add keyboard event handler for form submission
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLFormElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
     }
   };
 
@@ -260,51 +219,16 @@ function Home() {
           localStorage.setItem('user', JSON.stringify(userData));
           console.log('Stored user data:', userData);
           
-          localStorage.setItem('authTimestamp', Date.now().toString());
-          
-          // Close modal
-          closeModal();
-          
-          // Redirect based on role
-          if (responseData.role === 'admin') {
-            router.push('/admin/dashboard');
-          } else if (responseData.role === 'doctor') {
-            router.push('/doctor/dashboard');
-          } else if (responseData.role === 'assistance') {
-            router.push('/assistance/dashboard');
-          } else if (responseData.role === 'patient') {
-            router.push('/patient/dashboard');
-          } else {
-            console.warn('Unknown role:', responseData.role);
-            router.push('/');
-          }
-        } catch (storageError) {
-          console.error('Failed to store auth data:', storageError);
-          throw storageError;
+          router.push('/dashboard');
+        } catch (error) {
+          console.error('Error storing auth data:', error);
         }
       } else {
-        console.error('Login failed:', response.status, responseData.message || 'Unknown error');
-        setLoginError(t('wrongCredentials'));
+        setLoginError('Invalid username or password');
       }
     } catch (error) {
-      console.error('Login process error:', error);
-      if (error instanceof Error) {
-        console.error('Error details:', {
-          name: error.name,
-          message: error.message,
-          stack: error.stack
-        });
-      }
-      setLoginError(t('loginError'));
+      setLoginError('An error occurred during login');
     }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-    setError('');
   };
 
   const handleLoginChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -827,21 +751,21 @@ function Home() {
                   <div>
                     <h4><FontAwesomeIcon icon={faPhone} /> Rendez-vous de consultation</h4>
                     <a href="tel:0220648888">0220 64 88 88</a>
-                    <a href="tel:0550990315">0550 99 03 15</a>
-                    <a href="tel:0550990316">0550 99 03 16</a>
-                    <a href="tel:0550990317">0550 99 03 17</a>
+                    <a href="tel:0550990315"><FontAwesomeIcon icon={faPhone} />0550 99 03 15</a>
+                    <a href="tel:0550990316"><FontAwesomeIcon icon={faPhone} />0550 99 03 16</a>
+                    <a href="tel:0550990317"><FontAwesomeIcon icon={faPhone} />0550 99 03 17</a>
                   </div>
                   <div>
                     <h4><FontAwesomeIcon icon={faPhone} /> Service de chirurgie</h4>
-                    <a href="tel:0550990319">0550 99 03 19</a>
+                    <a href="tel:0550990319"><FontAwesomeIcon icon={faPhone} />0550 99 03 19</a>
                   </div>
                   <div>
                     <h4><FontAwesomeIcon icon={faPhone} /> Service de chirurgie réfractive</h4>
-                    <a href="tel:0550990318">0550 99 03 18</a>
+                    <a href="tel:0550990318"><FontAwesomeIcon icon={faPhone} />0550 99 03 18</a>
                   </div>
                   <div>
                     <h4><FontAwesomeIcon icon={faPhone} /> Service dexploration</h4>
-                    <a href="tel:0550990318">0550 99 03 18</a>
+                    <a href="tel:0550990318"><FontAwesomeIcon icon={faPhone} />0550 99 03 18</a>
                   </div>
                 </div>
               </div>
@@ -924,7 +848,7 @@ function Home() {
           </div>
         </div>
         <div className={styles.footerBottom}>
-          <p>© 2025 Clinique El Karania - Tous droits réservés.</p>
+          <p> 2025 Clinique El Karania - Tous droits réservés.</p>
         </div>
       </div>
     </>
